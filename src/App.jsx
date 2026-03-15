@@ -75,7 +75,7 @@ export default function WordSpinner() {
     const anglePerSlice = 360 / words.length;
     const winnerIdx = Math.floor(Math.random() * words.length);
     const sliceCenter = slices[winnerIdx].startAngle + anglePerSlice / 2;
-    const targetOffset = (270 - sliceCenter + 360) % 360;
+    const targetOffset = (360 - sliceCenter) % 360;
     const currentAngle = displayRotation % 360;
     let delta = targetOffset - currentAngle;
     if (delta < 0) delta += 360;
@@ -214,13 +214,13 @@ export default function WordSpinner() {
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fill={textColor(s.color)}
-                  fontSize={s.angle > 50 ? 15 : 12}
+                  fontSize={13}
                   fontFamily="'DM Sans', sans-serif"
                   fontWeight="700"
                   style={{ userSelect: "none" }}
-                  transform={`rotate(${s.startAngle + s.angle / 2}, ${cx + (r * 0.62) * Math.cos(((s.startAngle + s.angle / 2 - 90) * Math.PI) / 180)}, ${cy + (r * 0.62) * Math.sin(((s.startAngle + s.angle / 2 - 90) * Math.PI) / 180)})`}
+                  transform={`rotate(${s.startAngle + s.angle / 2 - 90}, ${cx + (r * 0.62) * Math.cos(((s.startAngle + s.angle / 2 - 90) * Math.PI) / 180)}, ${cy + (r * 0.62) * Math.sin(((s.startAngle + s.angle / 2 - 90) * Math.PI) / 180)})`}
                 >
-                  {s.word.length > 10 ? s.word.slice(0, 9) + "…" : s.word}
+                  {s.word}
                 </text>
               </g>
             ))
